@@ -169,8 +169,8 @@
         .reviews h2 { font-family: 'Anton', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); text-align: center; text-transform: uppercase; margin-bottom: 2rem; }
         .review-grid { display: grid; gap: 1rem; }
         @media (min-width: 760px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
-        .review { background: white; padding: 1.5rem; border: 2px solid var(--ink); display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; }
-        .review .talking-head { width: 64px; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); margin-top: 0.15rem; }
+        .review { background: white; padding: 1.5rem; border: 2px solid var(--ink); display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: start; }
+        .review .talking-head { width: 72px; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); margin-top: 0.15rem; }
         .review > div { min-width: 0; }
         .review p { font-size: 0.95rem; line-height: 1.5; font-style: italic; margin-bottom: 0.9rem; }
         .review .name { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); font-weight: 700; }
@@ -268,6 +268,43 @@
         @keyframes storiesArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
         @keyframes storiesNudge { 0%, 100% { transform: rotate(-1.2deg) translateX(0); } 25% { transform: rotate(-3deg) translateX(-16px); } 55% { transform: rotate(0deg) translateX(7px); } 80% { transform: rotate(-1.6deg) translateX(-3px); } }
         @media (prefers-reduced-motion: reduce) { .stories.nudge, .stories-hint i { animation: none; } }
+
+        /* ============ BACK-ISSUE BLOCK ("Add to the collection") — same block as the all-issue page ============ */
+        .collection { background: var(--ink); color: var(--bg); padding: 2.25rem 1.25rem 2.5rem; }
+        .collection-inner { max-width: 980px; margin: 0 auto; display: grid; gap: 0.9rem; align-items: center; }
+        @media (min-width: 760px) { .collection-inner { grid-template-columns: 1.1fr 1fr; gap: 3rem; } }
+        .shelf { display: flex; justify-content: center; align-items: flex-end; gap: 0; padding: 0.6rem 0 0.4rem; }
+        .shelf figure { margin: 0 -0.9rem; display: grid; gap: 0.45rem; justify-items: center; align-content: end; flex: 0 1 auto; min-width: 0; position: relative; }
+        .shelf figure:nth-child(1) { z-index: 1; transform: translateY(0.6rem); }
+        .shelf figure:nth-child(2) { z-index: 2; transform: translateY(-0.4rem); }
+        .shelf figure:nth-child(3) { z-index: 3; transform: translateY(0.5rem); }
+        .shelf figure:nth-child(4) { z-index: 4; transform: translateY(-0.6rem); }
+        .shelf img { height: clamp(96px, 12vw, 180px); width: auto; max-width: 100%; display: block; filter: drop-shadow(0 12px 16px rgba(0,0,0,0.25)); transform: rotate(-5deg); }
+        .shelf figure:nth-child(2) img { transform: rotate(3deg); }
+        .shelf figure:nth-child(3) img { transform: rotate(-2deg); }
+        .shelf figure:nth-child(4) img { transform: rotate(4deg); }
+        .shelf figure:nth-child(5) { z-index: 5; transform: translateY(0.4rem); }
+        .shelf figure:nth-child(5) img { transform: rotate(-3deg); }
+        .shelf figcaption { display: none; }
+        .collection .shelf-caption { text-align: center; font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,246,0.45); margin-top: 1.4rem; line-height: 1.7; }
+        .shelf-caption b { color: inherit; font-weight: 400; }
+        .collection .allin { display: block; margin-top: 0.7rem; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(247,244,246,0.6); }
+        .collection .allin b { color: var(--bg); }
+        .shelf figcaption { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; line-height: 1.35; }
+        .shelf figcaption b { display: block; color: var(--ink); font-size: 0.7rem; }
+        .collection h2 { color: var(--lilac); font-family: 'Anton', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); text-transform: uppercase; line-height: 1.02; margin-bottom: 0.5rem; }
+        .collection p { font-size: 0.95rem; line-height: 1.55; color: rgba(247,244,246,0.88); }
+        .collection .kicker { color: var(--bg); opacity: 0.72; margin-bottom: 0.45rem; }
+        .collection-cta { display: inline-block; margin-top: 0.9rem; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.7rem 1.4rem; border-radius: 999px; text-decoration: none; }
+        .collection-cta:hover { background: var(--orange); color: white; }
+        .collection .bundle-price { margin-top: 0.8rem; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; color: var(--bg); font-family: 'Anton', sans-serif; font-weight: 400; line-height: 1; }  /* one typeface for the whole price line */
+        .bundle-price s { font-size: 1.25rem; color: rgba(247,244,246,0.5); }
+        .bundle-price b { font-weight: 400; font-size: 2rem; color: var(--bg); }
+        .save-chip { background: var(--orange); color: #fff; font-size: 1rem; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.28rem 0.6rem 0.3rem; border-radius: 4px; transform: rotate(-3deg); align-self: center; }
+        .bundle-price + .collection-cta { margin-top: 0.8rem; }
+        .collection p:not([class]), .gift-copy p:not([class]), .review p:not([class]),
+        .collection p:not([class]), .review p:not([class]), details p { font-size: 1.1rem; }
+        .collection .kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
     </style>
 </head>
 <body>
@@ -488,33 +525,54 @@
 
             <div class="review-grid">
                 <div class="review">
-                    <img class="talking-head" src="/issue-04/mascot-disco-cats.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="talking-head" src="/issue-04/mascot04-suit.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <div>
                     <p>"I cried. This zine isn't just something fun to look it. It is love, community, support, connection, pride, friendship, and so so much more. I cried when I first opened my package. Living in a tiny rural town in the foothills of Appalachia, there is not a lot of queer community. A magazine can not replace face to face human connection, but it sure can start to heal a little queers heart. This magazine means so much to me and I will cherish it forever."</p>
                     <span class="name">Callie M. · Verified Buyer</span>
                     </div>
                 </div>
                 <div class="review">
-                    <img class="talking-head" src="/issue-04/mascot-star-tongue.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="talking-head" src="/issue-04/mascot04-dancer.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <div>
                     <p>"Got mine in the mail today — first purchase of queer media after coming out and must say I'm emotional."</p>
                     <span class="name">Lydia T.</span>
                     </div>
                 </div>
                 <div class="review">
-                    <img class="talking-head" src="/issue-04/mascot-eightball.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="talking-head" src="/issue-04/mascot04-redhead.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <div>
                     <p>"Blown away. The design, the artwork, the content and writing — truly so good. As a reader you can see how much heart and soul went into it."</p>
                     <span class="name">Frances A.</span>
                     </div>
                 </div>
                 <div class="review">
-                    <img class="talking-head" src="/issue-04/mascot-tennis-mitts.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                    <img class="talking-head" src="/issue-04/mascot04-suit-flip.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     <div>
                     <p>"Always love these Autostraddle zines. I like to get them as soon as they drop because it's such a conversation starter in my living room."</p>
                     <span class="name">Patches · Verified Purchase</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection">
+        <div class="collection-inner">
+            <div class="shelf-wrap">
+            <div class="shelf">
+                <figure><img src="/popup-covers/issue-00-cover-360.webp" alt="Issue #00 — Queer Fight Clubs" loading="lazy" decoding="async"><figcaption><b>Issue #00</b>Queer Fight Clubs</figcaption></figure>
+                <figure><img src="/popup-covers/issue-01-cover-360.webp" alt="Issue #01 — Back to the Queer Future" loading="lazy" decoding="async"><figcaption><b>Issue #01</b>Back to the Queer Future</figcaption></figure>
+                <figure><img src="/popup-covers/issue-03-cover-360.webp" alt="Issue #03 — Sporty Spice, the sports issue" loading="lazy" decoding="async"><figcaption><b>Issue #03</b>Sporty Spice</figcaption></figure>
+                <figure><img src="/issue-04/cover-600.webp" alt="Issue #04 — the queer style issue" loading="lazy" decoding="async"><figcaption><b>Issue #04</b>Queer Style</figcaption></figure>
+            </div>
+            </div>
+            <div>
+                <p class="kicker">Start at the beginning</p>
+                <h2>Add to the collection</h2>
+                <p>Get the three back issues too: queer fight clubs, the queer future and the sports issue, in the same box as your first issue.</p>
+                <p class="bundle-price"><s>$233</s> <b>$161</b> <span class="save-chip">Save $72</span></p>
+                <a class="collection-cta" href="#" data-cta="collection-annualbundle" data-plan="annualbundle">Get annual + 4 issues today →</a>
+                <span class="allin">$98 annual + $63 back issues (members save 30%) · then $98/year</span>
             </div>
         </div>
     </section>
