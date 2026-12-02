@@ -326,6 +326,18 @@
         @keyframes storiesArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
         @keyframes storiesNudge { 0%, 100% { transform: rotate(-1.2deg) translateX(0); } 25% { transform: rotate(-3deg) translateX(-16px); } 55% { transform: rotate(0deg) translateX(7px); } 80% { transform: rotate(-1.6deg) translateX(-3px); } }
         @media (prefers-reduced-motion: reduce) { .stories.nudge, .stories-hint i { animation: none; } }
+        /* ============ STICKER CLUSTER behind the "Free sticker pack" pill ============
+           Eight small sticker cut-outs sit hidden behind the pill on each Annual card and pop out
+           around it on hover (desktop) or while the card is on screen (phones). The layer is
+           anchored to the pill's box and sits UNDER the card and pill, so stickers may be partly
+           covered; they never sit over the intro text. */
+        .plans { position: relative; z-index: 0; }
+        .plan-wrap { position: relative; z-index: 0; margin-top: 2.2rem; }
+        .plan-wrap > .plan { position: relative; z-index: 1; }
+        .plan-cloud { position: absolute; top: -1.1rem; right: -0.5rem; width: 11.6rem; height: 1.9rem; z-index: 0; pointer-events: none; }
+        .plan-stk { position: absolute; left: 50%; top: 50%; width: var(--w); height: auto; max-width: none; opacity: 0; transform: translate(-50%,-50%) scale(.15) rotate(0deg); transition: left .6s cubic-bezier(.2,.9,.25,1.15), top .6s cubic-bezier(.2,.9,.25,1.15), transform .6s cubic-bezier(.2,.9,.25,1.15), opacity .3s ease; transition-delay: var(--d,0s); filter: drop-shadow(0 4px 6px rgba(0,0,0,.28)); }
+        .plan-wrap:hover .plan-stk, .plan-wrap.is-lit .plan-stk { opacity: 1; left: var(--l); top: var(--t); transform: translate(-50%,-50%) scale(1) rotate(var(--r)); }
+        @media (prefers-reduced-motion: reduce) { .plan-stk { transition: opacity .2s; } }
     </style>
 </head>
 <body>
@@ -349,6 +361,7 @@
                 <p class="lede">200+ pages an issue — queer style, essays, photography, reported features, recipes, fiction and gay crosswords. Subscribe today and <strong>the new issue ships to your door</strong>.</p>
 
                 <div class="plans">
+                    <div class="plan-wrap"><div class="plan-cloud" aria-hidden="true"><img class="plan-stk" src="/issue-04/stk-1.webp" alt="" loading="lazy" decoding="async" style="--w:60px;--l:4%;--t:-15%;--r:-12deg;--d:0s"><img class="plan-stk" src="/issue-04/stk-2.webp" alt="" loading="lazy" decoding="async" style="--w:56px;--l:24%;--t:-30%;--r:6deg;--d:.04s"><img class="plan-stk" src="/issue-04/stk-3.webp" alt="" loading="lazy" decoding="async" style="--w:62px;--l:44%;--t:-32%;--r:-4deg;--d:.08s"><img class="plan-stk" src="/issue-04/stk-4.webp" alt="" loading="lazy" decoding="async" style="--w:56px;--l:64%;--t:-30%;--r:8deg;--d:.12s"><img class="plan-stk" src="/issue-04/stk-5.webp" alt="" loading="lazy" decoding="async" style="--w:60px;--l:84%;--t:-22%;--r:-8deg;--d:.16s"><img class="plan-stk" src="/issue-04/stk-6.webp" alt="" loading="lazy" decoding="async" style="--w:54px;--l:99%;--t:10%;--r:12deg;--d:.2s"><img class="plan-stk" src="/issue-04/stk-7.webp" alt="" loading="lazy" decoding="async" style="--w:54px;--l:-2%;--t:45%;--r:8deg;--d:.24s"><img class="plan-stk" src="/issue-04/stk-8.webp" alt="" loading="lazy" decoding="async" style="--w:52px;--l:101%;--t:85%;--r:-10deg;--d:.28s"></div>
                     <a class="plan" href="#" data-cta="hero-annual" data-plan="annual">
                         <span class="plan-tag">Free sticker pack</span>
                         <span class="plan-head">
@@ -363,6 +376,7 @@
                         </ul>
                         <span class="plan-cta">Subscribe annual →</span>
                     </a>
+                    </div>
 
                     <a class="plan" href="#" data-cta="hero-quarterly" data-plan="quarterly">
                         <span class="plan-head">
@@ -670,6 +684,7 @@
         <div class="final-inner">
             <h2>Get the magazine</h2>
             <div class="plans">
+                <div class="plan-wrap"><div class="plan-cloud" aria-hidden="true"><img class="plan-stk" src="/issue-04/stk-1.webp" alt="" loading="lazy" decoding="async" style="--w:60px;--l:4%;--t:-15%;--r:-12deg;--d:0s"><img class="plan-stk" src="/issue-04/stk-2.webp" alt="" loading="lazy" decoding="async" style="--w:56px;--l:24%;--t:-30%;--r:6deg;--d:.04s"><img class="plan-stk" src="/issue-04/stk-3.webp" alt="" loading="lazy" decoding="async" style="--w:62px;--l:44%;--t:-32%;--r:-4deg;--d:.08s"><img class="plan-stk" src="/issue-04/stk-4.webp" alt="" loading="lazy" decoding="async" style="--w:56px;--l:64%;--t:-30%;--r:8deg;--d:.12s"><img class="plan-stk" src="/issue-04/stk-5.webp" alt="" loading="lazy" decoding="async" style="--w:60px;--l:84%;--t:-22%;--r:-8deg;--d:.16s"><img class="plan-stk" src="/issue-04/stk-6.webp" alt="" loading="lazy" decoding="async" style="--w:54px;--l:99%;--t:10%;--r:12deg;--d:.2s"><img class="plan-stk" src="/issue-04/stk-7.webp" alt="" loading="lazy" decoding="async" style="--w:54px;--l:-2%;--t:45%;--r:8deg;--d:.24s"><img class="plan-stk" src="/issue-04/stk-8.webp" alt="" loading="lazy" decoding="async" style="--w:52px;--l:101%;--t:85%;--r:-10deg;--d:.28s"></div>
                 <a class="plan" href="#" data-cta="final-annual" data-plan="annual">
                     <span class="plan-tag">Free sticker pack</span>
                     <span class="plan-head">
@@ -684,6 +699,7 @@
                     </ul>
                     <span class="plan-cta">Subscribe annual →</span>
                 </a>
+                </div>
                 <a class="plan" href="#" data-cta="final-quarterly" data-plan="quarterly">
                     <span class="plan-head">
                         <span class="plan-name">Quarterly</span>
@@ -982,6 +998,14 @@
 
     if (typeof posthog !== 'undefined') {
         posthog.capture('printlp_page_viewed', { page: PAGE, referrer: document.referrer || 'direct' });
+    }
+</script>
+
+<script>
+    // Sticker cloud on phones: light an Annual card's cloud while it is mostly on screen (desktop uses :hover).
+    if ('IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
+        var cloudIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-lit', e.intersectionRatio >= .6); }); }, { threshold: [0, .6, 1] });
+        document.querySelectorAll('.plan-wrap').forEach(function (el) { cloudIO.observe(el); });
     }
 </script>
 
