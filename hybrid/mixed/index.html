@@ -826,7 +826,9 @@
         annual:          { items: [[IDS.membership, IDS.planAnnual], [IDS.issue04], [IDS.gift]], value: 98,  names: [NAMES.membershipA, NAMES.issue04, NAMES.gift] },
         quarterly:       { items: [[IDS.membership, IDS.planQuarterly], [IDS.issue04]],         value: 28,  names: [NAMES.membershipQ, NAMES.issue04] },
         oneoff:          { items: [[IDS.issue04]],                                               value: 30,  names: [NAMES.issue04] },
-        annualbundle:    { items: [[IDS.membership, IDS.planAnnual], [IDS.issue04], [IDS.gift], [IDS.issue00], [IDS.issue01], [IDS.issue03]], value: 161, names: [NAMES.membershipA, NAMES.issue04, NAMES.gift, NAMES.issue00, NAMES.issue01, NAMES.issue03] }
+        // annualbundle: Issue #04 goes LAST on purpose. Shopify lists the last-added line first and gives the free issue
+        // slot to the top eligible line, so this keeps FREE on #04 rather than #03 (checked 2026-12-08).
+        annualbundle:    { items: [[IDS.membership, IDS.planAnnual], [IDS.issue03], [IDS.gift], [IDS.issue00], [IDS.issue01], [IDS.issue04]], value: 161, names: [NAMES.membershipA, NAMES.issue03, NAMES.gift, NAMES.issue00, NAMES.issue01, NAMES.issue04] }
     };
     function cartItems(plan) {
         return PLANS[plan].items.map(function (it, i) {
